@@ -1,0 +1,14 @@
+colunas.forEach(col => {
+    col.addEventListener('drop', e => {
+        const texto = e.dataTransfer.getData('text/plain');
+        const tipo = e.dataTransfer.getData('tipo');
+        
+        // Cria a nova carta na coluna
+        const novaCarta = criarCarta({ texto, tipo });
+        col.appendChild(novaCarta);
+
+        // --- NOVIDADE AQUI ---
+        // Assim que solta, ele verifica se a palavra foi completada
+        verificarPalavraNaColuna(col);
+    });
+});

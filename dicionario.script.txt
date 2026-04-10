@@ -1,0 +1,14 @@
+// Este objeto define quais combinações são válidas
+const DICIONARIO_VALIDO = [
+    "CANTAR", "CANTOR", "CANTAVA", 
+    "REFAZER", "FAZER", "DESFAZER", 
+    "AMAR", "AMAVEL", "AMADO"
+];
+
+const cartas = [
+    { texto: "CANT", tipo: "radical" },
+    { texto: "AR", tipo: "sufixo" },
+    { texto: "RE", tipo: "prefixo" },
+    { texto: "FAZ", tipo: "radical" },
+    { texto: "ER", tipo: "sufixo" }
+];

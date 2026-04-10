@@ -1,0 +1,31 @@
+function verificarPalavraNaColuna(coluna) {
+    const cartasNaColuna = coluna.querySelectorAll('.carta');
+    let palavraFormada = "";
+
+    // Junta o texto de todas as cartas da coluna
+    cartasNaColuna.forEach(carta => {
+        palavraFormada += carta.innerText;
+    });
+
+    // Se a palavra existir no nosso dicionário...
+    if (DICIONARIO_VALIDO.includes(palavraFormada)) {
+        efeitoVitoriaPalavra(coluna);
+    }
+}
+
+function efeitoVitoriaPalavra(coluna) {
+    const cartasParaRemover = coluna.querySelectorAll('.carta');
+    
+    cartasParaRemover.forEach(carta => {
+        carta.style.backgroundColor = "#ffeb3b"; // Brilha amarelo
+        carta.style.transition = "all 0.5s";
+        
+        setTimeout(() => {
+            carta.style.transform = "translateY(-100px)";
+            carta.style.opacity = "0";
+            setTimeout(() => carta.remove(), 500);
+        }, 300);
+    });
+
+    console.log("Parabéns! Palavra formada com sucesso.");
+}
